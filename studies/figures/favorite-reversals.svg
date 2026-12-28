@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="365" viewBox="0 0 1040 365" role="img" aria-labelledby="title desc">
+<title id="title">Rare reversals exceeded the forecast</title>
+<desc id="desc">Historical high-confidence cohort • 2,045 simulated positions. Expected reversals 6.97. Observed reversals 19.</desc>
+<rect width="1040" height="365" fill="#f4f8f7"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#163440">
+<rect x="34" y="29" width="26" height="5" fill="#157267"/>
+<text x="74" y="37" font-size="15" letter-spacing="2" font-weight="bold">FAVORITE   /   CALIBRATION</text>
+<text x="33" y="79" font-weight="bold" font-size="31">Rare reversals exceeded the forecast</text>
+<text x="35" y="111" font-size="19" fill="#425d69">Historical high-confidence cohort • 2,045 simulated positions</text>
+<text x="340" y="153" font-size="16" fill="#425d69" text-anchor="middle">0</text>
+<path d="M340 162 V292" stroke="#c5d7d6"/>
+<text x="475" y="153" font-size="16" fill="#425d69" text-anchor="middle">5</text>
+<path d="M475 162 V292" stroke="#c5d7d6"/>
+<text x="610" y="153" font-size="16" fill="#425d69" text-anchor="middle">10</text>
+<path d="M610 162 V292" stroke="#c5d7d6"/>
+<text x="745" y="153" font-size="16" fill="#425d69" text-anchor="middle">15</text>
+<path d="M745 162 V292" stroke="#c5d7d6"/>
+<text x="880" y="153" font-size="16" fill="#425d69" text-anchor="middle">20</text>
+<path d="M880 162 V292" stroke="#c5d7d6"/>
+<text x="35" y="189" font-size="21" font-weight="bold">Expected reversals</text>
+<text x="35" y="213" font-size="16" fill="#415c65">Sum of loss probabilities</text>
+<rect x="340" y="175" width="540" height="32" fill="#dceae7"/>
+<rect x="340" y="175" width="188.19" height="32" fill="#157267"/>
+<text x="998" y="200" font-size="27" font-weight="bold" fill="#157267" text-anchor="end">6.97</text>
+<text x="35" y="259" font-size="21" font-weight="bold">Observed reversals</text>
+<text x="35" y="283" font-size="16" fill="#415c65">Across 18 separate dates</text>
+<rect x="340" y="245" width="540" height="32" fill="#dceae7"/>
+<rect x="340" y="245" width="513.00" height="32" fill="#B34721"/>
+<text x="998" y="270" font-size="27" font-weight="bold" fill="#B34721" text-anchor="end">19</text>
+<path d="M35 307 H1005" stroke="#bdcfcc"/>
+<text x="35" y="340" font-size="17" fill="#364f5c">The comparison is retrospective. The ratio was about 2.7 observed reversals per expected reversal.</text>
+</g>
+</svg>

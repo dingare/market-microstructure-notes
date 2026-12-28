@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="365" viewBox="0 0 1040 365" role="img" aria-labelledby="title desc">
+<title id="title">The bigger moves were harder to capture</title>
+<desc id="desc">Median change in the contract midpoint before simulated arrival. Simulated fills +1¢. Observable misses +10¢.</desc>
+<rect width="1040" height="365" fill="#f4f8f7"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#163440">
+<rect x="34" y="29" width="26" height="5" fill="#157267"/>
+<text x="74" y="37" font-size="15" letter-spacing="2" font-weight="bold">JUMP   /   SELECTION</text>
+<text x="33" y="79" font-weight="bold" font-size="31">The bigger moves were harder to capture</text>
+<text x="35" y="111" font-size="19" fill="#425d69">Median change in the contract midpoint before simulated arrival</text>
+<text x="340" y="153" font-size="16" fill="#425d69" text-anchor="middle">0¢</text>
+<path d="M340 162 V292" stroke="#c5d7d6"/>
+<text x="475" y="153" font-size="16" fill="#425d69" text-anchor="middle">2.5¢</text>
+<path d="M475 162 V292" stroke="#c5d7d6"/>
+<text x="610" y="153" font-size="16" fill="#425d69" text-anchor="middle">5¢</text>
+<path d="M610 162 V292" stroke="#c5d7d6"/>
+<text x="745" y="153" font-size="16" fill="#425d69" text-anchor="middle">7.5¢</text>
+<path d="M745 162 V292" stroke="#c5d7d6"/>
+<text x="880" y="153" font-size="16" fill="#425d69" text-anchor="middle">10¢</text>
+<path d="M880 162 V292" stroke="#c5d7d6"/>
+<text x="35" y="189" font-size="21" font-weight="bold">Simulated fills</text>
+<text x="35" y="213" font-size="16" fill="#415c65">256 comparable cases</text>
+<rect x="340" y="175" width="540" height="32" fill="#dceae7"/>
+<rect x="340" y="175" width="54.00" height="32" fill="#157267"/>
+<text x="998" y="200" font-size="27" font-weight="bold" fill="#157267" text-anchor="end">+1¢</text>
+<text x="35" y="259" font-size="21" font-weight="bold">Observable misses</text>
+<text x="35" y="283" font-size="16" fill="#415c65">380 comparable cases</text>
+<rect x="340" y="245" width="540" height="32" fill="#dceae7"/>
+<rect x="340" y="245" width="540.00" height="32" fill="#B34721"/>
+<text x="998" y="270" font-size="27" font-weight="bold" fill="#B34721" text-anchor="end">+10¢</text>
+<path d="M35 307 H1005" stroke="#bdcfcc"/>
+<text x="35" y="340" font-size="17" fill="#364f5c">42 additional misses lacked comparable quotes. The bars measure movement in quotes.</text>
+</g>
+</svg>

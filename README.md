@@ -1,10 +1,83 @@
-# Prediction Market Microstructure & Data Engineering
+# Can a Bitcoin forecast become a trading strategy?
 
-How much can we infer about liquidity from the quotes we actually observe? This project examines three sources of uncertainty in historical market research: incomplete records, changes in quote availability, and results that fail to generalize.
+**Quantitative research on Kalshi and Polymarket · Binary options, market microstructure and historical simulation**
 
-[Read the one-page study on quote coverage (PDF)](pdf/quote-coverage.pdf)
+Bitcoin jumps. A prediction market moves in the same direction. Could a trader have earned anything from that move by the time the quote was available? Now consider the opposite situation. One outcome looks almost certain. How often can the market be wrong before a long string of small wins disappears?
 
-**Start here** · [Can a forecast improvement survive a statistical test?](notes/paired-inference.md) · [What did 4,375 mismatches reveal?](notes/volume-reconciliation.md) · [How reliable were the outcome labels?](notes/outcome-labels.md)
+These questions became **Jump** and **Favorite**, two studies of Kalshi's 15-minute Bitcoin contracts. We started with the payoff of a digital option, compared probability forecasts with market quotes and replayed the order book to see what a trader could have paid. **In historical simulations, Jump struggled to capture the move. Favorite struggled to absorb rare losses.**
+
+## Research map
+
+| Research direction | Depth of evidence | Main finding |
+| --- | --- | --- |
+| **[Jump](studies/jump.md)** · Can a BTC shock be traded? | Fixed specification, four new days | Most quotes had already moved. Seven simulated fills in the later test produced a net loss. |
+| **[Favorite](studies/favorite.md)** · Is the likely outcome underpriced? | Fixed specification, four new days | 229 of 233 simulated positions won. One more loss would have erased the gain. |
+| [Protection and reversals](studies/validation.md#what-the-next-six-days-tested) | Later six-day comparison | Exiting reduced losses in one comparison. The full portfolio still lost money. |
+| [Digital-option forecasts](studies/other-hypotheses.md#forecast-quality) | Rolling forecasts and paired inference | Extra complexity failed to beat a simple market benchmark. |
+| [Opening behavior](studies/other-hypotheses.md#opening-behavior) | Timing and selection stress tests | A promising result was sensitive to when the market was sampled. |
+| [Order book and relative value](studies/other-hypotheses.md#order-book-and-relative-value) | Historical replay | Four apparent two-contract opportunities yielded no complete pair at the observed terms. |
+| [Polymarket continuation](studies/polymarket.md) | Separate validation and final test | Both later periods reversed the positive training result. |
+| [Polymarket alternatives](studies/polymarket.md#other-experiments) | Training sensitivity studies | A 32-scenario study and a separate 40-scenario study found no positive case. |
+| [Liquidity and data engineering](#research-overview) | Full-sample audit and reference checks | 5.1 million book states reconstructed. Only 26.8% of final-minute seconds had valid two-sided quotes. |
+| [Independent venue confirmation](notes/evidence-limits.md) | Designed, blocked by coverage | No verified overlapping observations. The question remains open. |
+
+Depth describes the strongest check completed in each direction. A test on new dates applies only to the specification frozen for that test. Most later variations share historical data.
+
+[Compare Jump and Favorite](studies/validation.md) · [Experiment register](#experiment-register) · [18 research notes](#research-notes) · [Liquidity study (PDF)](pdf/quote-coverage.pdf)
+
+## 1. Why move from Polymarket to Kalshi?
+
+The project began with [five-minute Bitcoin markets on Polymarket](studies/polymarket.md). Several experiments found small directional patterns in historical quotes. Once we accounted for spreads, fees and missing observations, the conclusions often changed. That raised a more basic question. Could we reconstruct what the market actually offered at each point in time?
+
+We chose Kalshi, a major US prediction market exchange, for the next stage. We expected more usable liquidity and wanted a longer, more consistent record of quotes, trades and official settlement outcomes. Three features made its Bitcoin series a good fit for systematic research.
+
+| Requirement | Evidence from the study | Why it mattered |
+| --- | --- | --- |
+| Observable liquidity | Across 5,696 markets, median official volume was 3.37 million contracts per market. When two-sided quotes were valid, the median spread was 1.0¢ and the median size on the thinner side at the best quote was 2,078 contracts. | We could compare a forecast with the prices and sizes displayed in the historical record. [Depth study](notes/displayed-depth.md) |
+| Data coverage and consistency | The initial 60 days contained 3.48 billion order book rows and 243 million trade records. The reference audit matched all 11,392 opening and closing values. | Repeated contracts made it possible to compare results across dates and reconcile outcomes. [Data checks](notes/reference-continuity.md) |
+| A market suited to automation | Standardized contracts repeat through the day. Kalshi provides [programmatic market access](https://docs.kalshi.com/welcome) and [streaming order book updates](https://docs.kalshi.com/websockets/orderbook-updates). | A research system can observe many markets consistently, record missing quotes and test whether a result survives delay. |
+
+The samples cover different dates, durations and settlement conventions. They support a choice of research dataset. A venue-wide liquidity ranking would require comparable contracts observed at the same time. Even on Kalshi, valid two-sided quotes were present in only **26.8% of final-minute seconds**.
+
+## 2. Start with the payoff
+
+A YES contract in the series studied paid **one dollar** if the closing BTC reference was at least the opening target and **zero** otherwise. NO paid the complement. Economically, YES behaves like a cash-or-nothing digital call. A large win in BTC and a narrow win pay the same dollar.
+
+The contract settles against an average. A last-tick BTC chart alone cannot tell you what it is worth. We worked through three questions.
+
+1. **Where is BTC relative to the target?** The same price change can have a large effect on the chance of crossing a nearby target and very little effect far from it.
+2. **How much uncertainty remains?** Time and volatility affect how much the final reference can still move. During the averaging period, some observations are already fixed. The rest remain uncertain.
+3. **Does the estimate improve on the market?** We compared probabilities with official outcomes on the same contracts and used the quote midpoint as a benchmark. A more complex forecast can lose to that simple benchmark. [Forecast comparisons](notes/forecast-comparison.md)
+
+**Pricing and forecasting answer different questions.** A textbook digital option is worth the discounted expected payout under a risk-neutral distribution. For our forecasting test, we wanted the real-world chance of settlement. With a one-dollar payout, that probability also gives the expected cash payoff in dollars. The market midpoint was a useful forecast benchmark, but nobody was guaranteed a trade there.
+
+**The strategy test starts at the available price.** We asked whether the expected payout could cover the price a buyer would face and the fees, then checked the result against outcomes. Quotes could change or disappear before an order arrived. A rare reversal could erase many small gains. Those two failure modes motivated different experiments.
+
+## 3. From a forecast to a strategy test
+
+| Question | Jump | Favorite |
+| --- | --- | --- |
+| What is the starting hypothesis? | The market may adjust too slowly or overshoot after a shock. | The market may assign too much probability to rare reversals. |
+| What is the simplest competing explanation? | The observed move happened before anyone could transact at the earlier quote. | Frequent wins are already reflected in a high purchase cost. |
+| What could overturn the thesis? | The largest moves disappear from the attainable sample, or the result reverses on new dates. | A few unexpected losses consume the margin, or protection sacrifices too many winners. |
+| What did we conclude? | The reaction is measurable. Profitability remains unconfirmed. | Tail risk dominates the decision. The positive result was fragile. |
+
+All strategy results are **historical simulations**. The studies distinguish exploration, tests fixed before scoring and follow-up analysis on reused dates. No study here establishes live profitability.
+
+## Experiment register
+
+The four registers contain **88 comparisons and diagnostics** across Jump (25), Favorite (27), other Kalshi hypotheses (20) and Polymarket (16). Several rows summarize related variants. Many reuse the same observations, so the total describes research coverage. It cannot be treated as a count of independent trials.
+
+| Research question | Where to look |
+| --- | --- |
+| How quickly did quotes change, and did a jump leave anything to capture? | [Jump experiments](studies/jump-tests.md) |
+| Did higher accuracy, better fills or protection improve the full result? | [Favorite experiments](studies/favorite-tests.md) |
+| Did either idea hold up on previously unused dates? | [Shared validation and later risk tests](studies/validation.md) |
+| What else did we try on Kalshi? | [Opening behavior, forecast extensions, cross-market and book studies](studies/other-hypotheses.md) |
+| What carried over from the earlier venue? | [Polymarket experiments and rejected hypotheses](studies/polymarket.md) |
+| What work supports these conclusions? | [Research notes](#research-notes) · [Data and arithmetic checks](#research-overview) |
+
+The public studies report aggregate evidence and limitations. They omit the working models, signal definitions, selected settings and order logic. A reader can check the published arithmetic without reconstructing a trading system.
 
 ## Research notes
 
@@ -54,7 +127,7 @@ These 18 notes cover Kalshi and Polymarket studies. Each note describes a questi
 
 The 60-day Kalshi study covered **5,696 Bitcoin markets**, **3.48 billion level-2 order book rows**, and **243 million trade records**. Reconstructing the book at one-second intervals produced 5,126,400 observations.
 
-To check reconstruction accuracy, I compared the optimized replay with a decimal-arithmetic reference implementation. The two matched on **all 900 observations in the reference sample**. The broader audit flagged inconsistent updates in 52 markets. Without sequence numbers, the study could not establish that every event was captured.
+To check reconstruction accuracy, we compared the optimized replay with a decimal-arithmetic reference implementation. The two matched on **all 900 observations in the reference sample**. The broader audit flagged inconsistent updates in 52 markets. Without sequence numbers, the study could not establish that every event was captured.
 
 ### 2. Why a small aggregate discrepancy matters
 
@@ -82,7 +155,7 @@ Coverage fell by **70.1 percentage points**. In the final minute, the median spr
 
 ### 4. Testing whether a result generalizes
 
-In a separate Polymarket study, I froze the research specification before evaluating two validation days and two final test days. A positive training result turned negative in both periods. The specification stayed unchanged between evaluations.
+In a separate Polymarket study, we froze the research specification before evaluating two validation days and two final test days. A positive training result turned negative in both periods. The specification stayed unchanged between evaluations.
 
 The four held-out days provided insufficient evidence for a durable effect. Any revision informed by those results would require fresh evaluation data.
 
@@ -96,6 +169,6 @@ The four held-out days provided insufficient evidence for a durable effect. Any 
 
 ### Data and limits
 
-The Kalshi study uses exchange market metadata and historical KACData order books and trades. These historical aggregates describe displayed prices. They cannot establish fill probability, execution costs or trading profits.
+The Kalshi liquidity study uses exchange market metadata and historical KACData order books and trades. The liquidity aggregates describe displayed prices and sizes. They cannot establish fill probability, execution costs or trading profits.
 
 Readers can check the calculations above from the reported aggregates. Independently reproducing the full analysis would require the underlying data and research software.
