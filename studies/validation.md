@@ -2,7 +2,7 @@
 
 # Jump and Favorite | What survived the next sample?
 
-**One result was negative. The other was one reversal away from turning negative.** This is the cleanest comparison of the two original candidate strategies because both were evaluated over the same previously unused dates.
+**Favorite kept about 55% of its pre-fee gain.** Testing Jump alongside it on the same four days helped isolate a different challenge. Jump lost even before fees. We fixed both candidates before scoring them. The [cost breakdown](../costs.md) separates these results from the earlier exploratory studies.
 
 ## Which evidence was new?
 
@@ -26,6 +26,7 @@ The sample covered **384 markets**. Official volume reconciled across the sample
 | Unfilled attempts | 8 | 13 |
 | Winning settlements among fills | 4 | 229 |
 | Losing settlements among fills | 3 | 4 |
+| Result at simulated prices before fees | Negative | Positive |
 | Aggregate result after fees | Negative | Slightly positive |
 | Sensitivity | Removing the largest loss would change the sign | One additional loss would change the sign |
 
@@ -44,6 +45,12 @@ A separate study covered 568 listed contracts. It compared holding the original 
 - **Reducing exposure** improved the aggregate result for one variant across the timing assumptions tested. At the reference comparison, three days improved, two worsened and one was unchanged.
 - **Adding opposite exposure** produced a small further improvement in one comparison. Only six distinct contracts contributed across the timing assumptions. Another variation changed sign.
 - **The whole portfolio** lost money under every tested alternative in this follow-up. Smaller losses alone do not establish a profitable strategy.
+
+## What the comparison uncovered
+
+For Jump, eight of 15 attempts never became positions. Which observations disappeared matters because a fast price change could prevent a purchase. For Favorite, 233 of 246 attempts filled. Once those positions were acquired, the key question was how much the few losers cost relative to the many winners.
+
+A low fill rate alone cannot explain Jump’s loss. A high fill rate alone cannot explain Favorite’s gain. A useful follow-up would measure price changes on the missed attempts for Jump and the cost of rare reversals for Favorite.
 
 ## What would change the conclusion?
 

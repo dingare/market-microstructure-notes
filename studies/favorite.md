@@ -1,55 +1,74 @@
-[Research map](../README.md#research-map) · [All Favorite tests](favorite-tests.md) · [Shared validation](validation.md)
+# Favorite | Can the likely winner be cheap?
 
-# Favorite | How much is a high win rate worth?
+[Research map](../README.md#research-map) · [27 comparisons](favorite-tests.md) · [Shared evaluation](validation.md)
 
-**Finding.** The more likely outcome won 229 times in 233 simulated positions on four new dates. The small positive balance would have turned negative if just one additional outcome had gone against it.
+Trading by hand, I kept seeing the favorite win. What stayed with me was how quickly one upset could undo those wins. The [public backtests of favorites](../references.md#favorite-and-the-cost-of-buying-certainty) gave me a starting comparison. **Was the market paying me enough to take the other side of a comeback?**
 
-## 1. Why study the expensive side?
+## 1. Why would an expensive contract offer value?
 
-A binary contract attracts two very different buyers. One accepts a small payoff on a likely outcome. The other pays little for a large payoff if the outcome reverses. If demand for a turnaround pushes the unlikely side too high, the favorite might offer value.
+A small stake on an unlikely comeback can buy a large payoff. If buyers pay a premium for that possibility, they can leave the likely winner relatively cheap. That is the favorite-longshot hypothesis. An equally plausible explanation is that our forecast simply understates the true chance of a reversal. The two explanations make opposite predictions about the margin left after fees.
 
-There is a competing explanation. The potential reversal may be more likely than a simple forecast suggests, particularly near a fast-moving settlement boundary. The favorite can then look safe precisely when its remaining reward leaves little room for error.
+The payoff makes the distinction measurable. For equally sized one-dollar contracts held to settlement, the fraction of wins equals the average cash payout in dollars. From that payout subtract the average purchase price and fees. Paying more for greater certainty helps only if the increase in payouts covers the extra cost.
 
-The economic question is whether the observed frequency of winning exceeds the cost of buying that set of contracts, including fees. A high hit rate by itself says very little.
+## 2. What did the simplest benchmark tell us?
 
-## 2. Begin with the simplest control
+In an earlier [Polymarket comparison](polymarket.md), the likely side won 83.76% of 628 eligible cases and still lost money after costs. The market had already charged buyers for much of the certainty they were buying.
 
-In the initial 70-day Kalshi study, a broad price-only comparison produced a negative risk-adjusted result. A more selective version looked better at base costs, but failed the original cost stress test. Its attractive later-period result was examined after that rejection. Those dates were already part of the investigation.
+We tested the same intuition on Kalshi. Over the initial 70 days, a broad price-only benchmark had a negative risk-adjusted result. A more selective candidate looked better under base costs but failed its original cost stress test. Revisiting dates where it looked good could generate a hypothesis. Those dates could no longer confirm it independently.
 
-An alternative that won more often also paid more for its wins. The higher hit rate did not consistently improve the net result. This redirected the investigation toward the cost of rare losses.
+An audit of the original sample made the risk tangible. **One average loss consumed the gains from roughly 43 average correct outcomes**, including break-even outcomes in that average. Increasing accuracy by paying still more for each position could make that imbalance worse.
 
 ## 3. Audit the losses that should have been rare
 
-In an exploratory high-confidence subset of 2,045 simulated purchases, the sum of estimated loss probabilities implied about seven reversals. The sample produced 19, spread across 18 dates.
+In a selected historical cohort of 2,045 simulated purchases, both forecast and observed win rates exceeded 99%. The economics become clearer when we look at losses.
 
-![The historical study observed 19 reversals against about 7 expected in a high-confidence sample](figures/favorite-reversals.svg)
+![Expected reversals of 6.97 and 19 observed reversals across 18 dates](figures/favorite-reversals.svg)
 
-| Calibration check | Finding |
-| --- | ---: |
-| Expected reversals | 6.97 |
-| Observed reversals | 19 |
-| Observed to expected ratio | About 2.7× |
-| Descriptive 95% block interval for the ratio | 1.72–3.84 |
+| Same 2,045 purchases | Forecast | Observed |
+| --- | ---: | ---: |
+| Share of wins | 99.66% | 99.07% |
+| Share of reversals | 0.34% | 0.93% |
+| Reversals | 6.97 expected | 19 realized |
 
-The gap could reflect estimation error, how markets entered the sample, or the information that was available at the time. The comparison establishes underestimation in this selected cohort. It cannot isolate a single cause or supply a universal correction.
+The expected count sums the estimated loss probabilities. The rates divide each count by the same 2,045 purchases. A gap of **0.59 percentage points** in accuracy corresponds to about **2.7 times** the expected number of losses.
 
-## 4. Distinguish a better price from a safer position
+The 19 reversals occurred on 18 dates. A descriptive 95% block interval for the observed-to-expected ratio ran from 1.72 to 3.84. Selection, information timing and estimation error could all contribute. Applying the historical ratio to every future forecast would assume an explanation that this test never established.
 
-A separate study asked whether more detailed book information could improve two different predictions. AUC measures how well a forecast ranks positives above negatives. A value of 0.5 corresponds to chance ranking.
+## 4. Can a better price solve the problem?
 
-| Outcome to predict | Cases | Baseline AUC | Expanded AUC | Change |
-| --- | ---: | ---: | ---: | ---: |
-| Obtaining a lower purchase price | 2,316 | 0.639 | 0.719 | +0.080 |
-| Losing at settlement, conditional on a fill | 2,193 | 0.667 | 0.670 | +0.003 |
+We separated two benefits that can look identical in a summary of average purchase prices.
 
-The expanded information helped identify a lower purchase price. For settlement losses, the improvement in ranking was tiny and the probability score worsened slightly. The second comparison contained only 42 losses. This is a different sample from the calibration audit.
+- **Price improvement.** On contracts acquired under both alternatives, did the buyer pay less?
+- **Change in exposure.** Which purchases disappeared, and were those the ones that eventually lost?
 
-## 5. Test the margin on new dates
+On common contracts the lower price helped. In one selectivity test, however, a variant missed **444 purchases available to the control and retained all seven reversals** in that comparison. Lower participation offered little protection against the event we cared about most.
 
-The frozen four-day test produced 229 wins and four losses. With the same costs and purchases, replacing one win with one loss changes the win rate from **98.28% to 97.85%** and wipes out the positive result. This counterfactual measures sensitivity. The probability of the next reversal remains uncertain.
+A separate prediction study asked what additional order book information helped us distinguish. AUC measures how often a randomly chosen positive case ranks above a negative one, counting ties as half. Chance ranking scores 0.5.
 
-A later six-day study tested ways to reduce the damage. One comparison reduced losses, yet the portfolio remained negative under every tested variation in that study. The benefits of leaving a losing position and taking the opposite side must be measured separately.
+| Prediction task | Sample | Baseline AUC | Expanded AUC |
+| --- | ---: | ---: | ---: |
+| Obtaining a lower purchase price | 2,316 cases | 0.639 | 0.719 |
+| Losing at settlement after a fill | 2,193 fills | 0.667 | 0.670 |
 
-**Research decision.** Treat the accuracy result as incomplete without the loss distribution, cost sensitivity and number of independent dates. The evidence does not justify assuming a stable margin.
+The gain in ranking was 0.080 for a better price and 0.003 for a loss. The second sample contained only 42 losses and the probability score deteriorated slightly. A useful forecast of purchase terms provided little evidence of better risk prediction.
 
-[Explore the protection and selection experiments](favorite-tests.md) · [Compare the evaluation periods](validation.md) · [Jump](jump.md)
+## 5. How much of the gain survived on new dates?
+
+On the four dates held back for the original comparison, 246 attempts produced 233 simulated purchases. We kept the purchases and costs fixed and asked what would happen if one winning settlement became a loss.
+
+| Four-day comparison | Wins | Losses | Win rate | Result after fees |
+| --- | ---: | ---: | ---: | --- |
+| Historical simulation | 229 | 4 | 98.28% | Slightly positive |
+| One additional reversal | 228 | 5 | 97.85% | Negative |
+
+**Favorite finished ahead after fees.** For every 100 units of simulated gain before fees, about 45 went to fees and 55 remained. One more losing settlement would have consumed more than those 55 units. The second row is a sensitivity check on the same purchases. This four-day test is separate from the earlier calibration audit.
+
+## 6. Would protection have paid for itself?
+
+Testing a protective exit only on the positions that lost would give it the benefit of hindsight. The proper comparison starts with the same portfolio and counts the winners abandoned too early, the losses avoided and the positions where an exit was unavailable.
+
+A [later six-day study](validation.md#what-the-next-six-days-tested) covered 568 contracts. One alternative reduced losses. Adding opposite exposure helped a little more in one comparison, but only six distinct contracts contributed to that increment across the timing assumptions. Every complete portfolio still lost money.
+
+**Research decision.** Prioritize Favorite for a longer independent test. The positive four-day result gives us a precise question to answer. Does the margin survive enough reversals to cover both the losses and the winners given up by taking protective action?
+
+[Compare both strategies on the same dates](validation.md)
