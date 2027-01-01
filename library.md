@@ -1,6 +1,22 @@
 # Research library
 
-[Overview](README.md) · [Shared evaluation](studies/validation.md) · [How the data were checked](methods.md)
+[Overview](README.md) · [Seven Kalshi studies](#kalshi-study-guide) · [Experiment register](#experiment-register) · [Technical notes](#research-notes) · [Data checks](methods.md)
+
+## Kalshi study guide
+
+The new studies connect the market forecasts to the strategy tests. The dates below are in 2026. Repeated observations of one payout share an outcome. A historical replay can respect time ordering even when the research question was suggested by those same dates.
+
+| Study | Unit of observation | Which comparison can it support? |
+| --- | --- | --- |
+| [Volatility across horizons](studies/volatility-horizons.md) | 21,419 underlying paths on 236 scored dates, six observations per path | Compare two risk targets with the same paths and daily fits. Scheduled intervals include times without a listed market. |
+| [Implied versus realized volatility](studies/implied-volatility.md) | 16,521 usable scheduled observations, plus separate shock and forward samples | Separate current quote inversion from conditional repricing and forward prediction. |
+| [Matched paths and neighboring strikes](studies/path-and-strike.md) | 2,597 matched pairs, then a separate four-date quote study at 96 expiries | Hold out the central contract's book for interpolation. The neighboring prices are simultaneous. |
+| [Settlement and tail calibration](studies/settlement-calibration.md) | Three forecasts per contract on 5,032 markets, plus a separate 16,712-quote comparison | Score official outcomes and isolate the remaining gap to the market. Recalibration was a follow-up hypothesis. |
+| [Continuation and reversal after jumps](studies/post-jump.md) | 70-day reaction study and a separate 53-day warning replay | Track all eligible attempts and distinguish a directional hit from one early enough to act on. |
+| [Adverse selection](studies/adverse-selection.md) | 49 earlier dates and four later dates, two overlapping candidates | Compare prices on the same purchases, then compare settlement risk across different sets of purchases. |
+| [Entry and exit robustness](studies/exit-robustness.md) | Three separate 53-day replay comparisons | Separate arrival assumptions, incomplete exits and re-entry. Compare policies on the same purchases where possible. |
+
+**Which evidence was held out?** The [original four-day comparison](studies/validation.md#which-evidence-was-new) scored two fixed strategy candidates on Dec 11–14. Those dates were subsequently reused. The follow-up studies above have no independent strategy holdout. The [48-page PDF](pdf/bitcoin-strategy-research.pdf) preserves the earlier edition. The seven linked studies are available here on GitHub.
 
 ## Research map
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">How many warnings arrived in time?</title>
+<desc id="desc">The expanded warning improved the directional hit rate. Only 60 of 4,873 submissions retained enough lead time, compared with 130 of 10,626 for the baseline.</desc>
+<rect width="1000" height="430" fill="#f4f8f7"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#163440">
+<line x1="34" y1="33" x2="62" y2="33" stroke="#106e62" stroke-width="5"/>
+<text x="74" y="39" font-size="16" fill="#106e62" font-weight="700" text-anchor="start">KALSHI   /   WARNING LEAD TIME</text>
+<text x="34" y="81" font-size="30" fill="#163440" font-weight="700" text-anchor="start">How many warnings arrived in time?</text>
+<text x="34" y="114" font-size="18" fill="#445d69" font-weight="400" text-anchor="start">Share of all simulated submissions in each replay. Both comparisons use the same scale.</text>
+<text x="34" y="162" font-size="20" fill="#163440" font-weight="700" text-anchor="start">Correct direction</text>
+<text x="35" y="200" font-size="19" fill="#445d69" font-weight="500" text-anchor="start">Baseline</text>
+<line x1="182" y1="194" x2="812" y2="194" stroke="#dfeae7" stroke-width="17"/>
+<line x1="182" y1="194" x2="522" y2="194" stroke="#445d69" stroke-width="17"/>
+<text x="960" y="201" font-size="22" fill="#445d69" font-weight="700" text-anchor="end">8.64%</text>
+<text x="35" y="236" font-size="19" fill="#106e62" font-weight="500" text-anchor="start">Expanded</text>
+<line x1="182" y1="230" x2="812" y2="230" stroke="#dfeae7" stroke-width="17"/>
+<line x1="182" y1="230" x2="785" y2="230" stroke="#106e62" stroke-width="17"/>
+<text x="960" y="237" font-size="22" fill="#106e62" font-weight="700" text-anchor="end">15.31%</text>
+<text x="34" y="284" font-size="20" fill="#163440" font-weight="700" text-anchor="start">Correct direction with enough time for arrival</text>
+<text x="35" y="322" font-size="19" fill="#445d69" font-weight="500" text-anchor="start">Baseline</text>
+<line x1="182" y1="316" x2="812" y2="316" stroke="#dfeae7" stroke-width="17"/>
+<line x1="182" y1="316" x2="230" y2="316" stroke="#445d69" stroke-width="17"/>
+<text x="960" y="323" font-size="22" fill="#445d69" font-weight="700" text-anchor="end">1.22%</text>
+<text x="35" y="358" font-size="19" fill="#106e62" font-weight="500" text-anchor="start">Expanded</text>
+<line x1="182" y1="352" x2="812" y2="352" stroke="#dfeae7" stroke-width="17"/>
+<line x1="182" y1="352" x2="230" y2="352" stroke="#106e62" stroke-width="17"/>
+<text x="960" y="359" font-size="22" fill="#106e62" font-weight="700" text-anchor="end">1.23%</text>
+<line x1="34" y1="378" x2="965" y2="378" stroke="#ccdada" stroke-width="1"/>
+<text x="34" y="407" font-size="17" fill="#445d69" font-weight="400" text-anchor="start">Baseline  10,626 submissions     /     Expanded  4,873 submissions     /     53 historical dates</text>
+</g>
+</svg>

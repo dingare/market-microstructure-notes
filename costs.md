@@ -4,6 +4,8 @@
 
 **Favorite retained 55.2% of its pre-fee gain in the four-day simulation.** We used the same accounting approach to find out where the other strategies gave up their advantage. For Jump and Continuation, removing fees alone would still leave a loss on held-out dates.
 
+[Follow the move or trade the reversal?](studies/post-jump.md) · [Which purchases filled?](studies/adverse-selection.md) · [What happened to unsold positions?](studies/exit-robustness.md)
+
 ## What a rebound was worth at the available price
 
 In an exploratory [Jump reversal study](studies/jump.md#4-would-reversing-the-idea-or-waiting-longer-help), the midpoint bounced in the predicted direction. Here is what happened to that movement across **1,473 completed round trips**, averaged per contract.

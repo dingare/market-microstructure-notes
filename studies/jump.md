@@ -69,4 +69,4 @@ The fixed candidate also lost before fees. Explicit fees accounted for about 21%
 
 **Research decision.** Measuring missed opportunities revealed where the apparent advantage was largest. The next test would record both feeds on one clock, keep every eligible attempt and evaluate a fixed comparison on fresh dates. Seven fills leave the long-run margin uncertain.
 
-[Next study — What if almost every purchase wins?](favorite.md)
+[Post-jump continuation and reversal](post-jump.md) · [Entry and exit robustness](exit-robustness.md) · [Next study — What if almost every purchase wins?](favorite.md)

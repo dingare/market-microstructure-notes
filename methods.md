@@ -45,6 +45,12 @@ The [midpoint comparison](studies/other-hypotheses.md#forecast-quality) had the 
 
 An overall score can hide costly errors in a small subset of contracts. [Favorite](studies/favorite.md) examines one such subset. Even a well-calibrated midpoint might be unavailable to a buyer. [Jump](studies/jump.md) examines how the available prices changed.
 
+## Does the forecast target change the answer?
+
+The [multi-horizon study](studies/volatility-horizons.md) compares future realized variance with the size of the remaining move to the closing average. The [implied volatility study](studies/implied-volatility.md) asks what the current quote identifies. The [calibration study](studies/settlement-calibration.md) scores forecasts against official payouts.
+
+The 4,999-contract test above uses one observation per contract. The calibration study uses several observation times, including earlier points when more uncertainty remains. Compare Brier scores within each common panel. The difference in score levels across panels cannot tell us which model improved.
+
 ## Reconstructing the order book
 
 The 60-day Kalshi study covered **5,696 Bitcoin markets**, **3.48 billion level-2 order book rows**, and **243 million trade records**. Reconstructing the book at one-second intervals produced 5,126,400 observations.

@@ -1,6 +1,6 @@
 # Relative value | Could we buy both sides of an apparent bargain?
 
-[Research map](../README.md#research-map) · [Order book studies](other-hypotheses.md#order-book-and-relative-value)
+[Research map](../README.md#research-map) · [Pricing with neighboring strikes](path-and-strike.md) · [Order book studies](other-hypotheses.md#order-book-and-relative-value)
 
 Related contracts offered another way to look for an edge. Could their combined payout exceed the purchase cost regardless of the winner? **Four pairs appeared cheap enough after fees. None could be bought together at those terms in replay.**
 

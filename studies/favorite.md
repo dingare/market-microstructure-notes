@@ -71,4 +71,4 @@ A [later six-day study](validation.md#what-the-next-six-days-tested) covered 568
 
 **Research decision.** Prioritize Favorite for a longer independent test. The positive four-day result gives us a precise question to answer. Does the margin survive enough reversals to cover both the losses and the winners given up by taking protective action?
 
-[Compare both strategies on the same dates](validation.md)
+[Settlement and tail calibration](settlement-calibration.md) · [Adverse selection](adverse-selection.md) · [Compare both strategies on the same dates](validation.md)
